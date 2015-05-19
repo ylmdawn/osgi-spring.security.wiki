@@ -1,0 +1,9 @@
+Welcome to the osgi-spring.security wiki!
+
+该项目解决了OSGI容器与Spring Security整合的问题，能够灵活支持在不同bundle中应用Spring Security的安全控制服务。
+技术难点：
+1、Spring Security 是基于FilterChain驱动，而OSGI的HTTPService只支持Servlet注册。如果需要支持FilterChain的注册，则需对FilterChain进行变通处理。本项目采用适配机制，将Filter适配成Servlet，并在FilterChain最后调用处理资源的Servlet。
+2、通过门面模式，定义统一资源处理Servlet，处理资源类型分为：静态资源、动态资源。
+3、静态资源Servlet的实现，本项目提供了简单的思路。需要者可以进一步完善，例如：静态资源压缩\解压，开启\关闭调试模式等，统一序列化、反序列化等。
+4、动态资源Servlet的实现，本项目直接将当前ServletConfig，用于初始化spring中配置的Servlet bean，以达到自定义Servlet的效果。
+5、集成应用到的框架：osgi、spring-dm、spring Security。
